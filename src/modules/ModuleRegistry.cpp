@@ -1,3 +1,10 @@
+#include "render/worixesp.hpp"
+#include "render/worixfpsboost.hpp"
+#include "combat/worixaura.hpp"
+#include "combat/worixtriggerbot.hpp"
+#include "combat/worixhitbox.hpp"
+#include "player/worixautosprint.hpp"
+#include "player/worixmovement.hpp"
 #include "ModuleRegistry.hpp"
 #include "visual/fullbright.hpp"
 #include "visual/motionblur.hpp"
@@ -141,4 +148,11 @@ void registerAllModules() {
     registry.emplace<ShulkerPreviewModule>();
     registry.emplace<ConnectedGlassModule>();
     registry.emplace<ForceGlobalRPModule>();
+    registry.emplace<WorixEspModule>();
+    registry.emplace<WorixFpsBoostModule>();
+    registry.emplace<WorixAuraModule>();
+    registry.emplace<WorixTriggerBotModule>();
+    registry.emplace<WorixHitboxModule>();
+    registry.emplace<WorixAutoSprintModule>();
+    registry.emplace<WorixMovementModule>();
 }
