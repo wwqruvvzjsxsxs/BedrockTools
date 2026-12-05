@@ -2,6 +2,7 @@
 
 #include "../Module.hpp"
 #include <bedrocktools/sdk/Types.hpp>
+#include <bedrocktools/sdk/world/Actor.hpp>
 #include <cstdint>
 #include <mutex>
 #include <string>
@@ -25,7 +26,7 @@ public:
     void onDisable() override;
     void onFrame() override;
     void loadConfig(const nlohmann::json& j) override;
-    void saveConfig(const nlohmann::json& j) override;
+    void saveConfig(nlohmann::json& j) override;
 
 private:
     void onTick(bedrocktools::sdk::Player* localPlayer);
@@ -45,13 +46,11 @@ private:
     bool  m_showDist = true;
     bool  m_tracers = true;
 
-    // Стиль рамок: 0 = Контур, 1 = Контур + заливка, 2 = Только углы
     int m_boxStyle = 1;
 
-    // Цвета ARGB (0xAARRGGBB)
-    uint32_t m_playerColor = 0xFF00E5FF; // Голубой
-    uint32_t m_mobColor    = 0xFFFF9100; // Оранжевый
-    uint32_t m_hurtColor   = 0xFFFF3B30; // Красный при получении урона
+    uint32_t m_playerColor = 0xFF00E5FF;
+    uint32_t m_mobColor    = 0xFFFF9100;
+    uint32_t m_hurtColor   = 0xFFFF3B30;
 
     float m_fov = 70.0f;
     float m_screenW = 2400.0f;
