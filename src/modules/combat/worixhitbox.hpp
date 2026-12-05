@@ -7,7 +7,7 @@ public:
     WorixHitboxModule();
     void onInit() override;
     void loadConfig(const nlohmann::json& j) override;
-    void saveConfig(const nlohmann::json& j) override;
+    void saveConfig(nlohmann::json& j) override;
 
 private:
     float m_range       = 12.0f;
